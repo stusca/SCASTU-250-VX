@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCASTU 250 VX — Створений для більшого</title>
+  <link rel="stylesheet" href="style-v2.css" />
+</head>
+<body>
+  <div class="viewport-wrap">
+    <!-- Фонові лінії, детальні хвилі та приціли на весь екран -->
+    <div class="decor-layer" aria-hidden="true">
+      <!-- Ліва вертикальна направляюча з акуратною зірочкою -->
+      <aside class="side-rail">
+        <span class="side-rail__line side-rail__line--purple"></span>
+        <span class="side-rail__star">✦</span>
+        <span class="side-rail__line side-rail__line--mid"></span>
+        <span class="side-rail__text" data-i18n="rail_text">РОЗРОБЛЕНИЙ ДЛЯ ЕНДУРО</span>
+        <span class="side-rail__line side-rail__line--bottom"></span>
+      </aside>
+
+      <!-- Права лінія (не доходить до прицілу) + акуратний приціл -->
+      <div class="right-rail">
+        <span class="right-rail__line"></span>
+        <span class="crosshair crosshair--right"></span>
+      </div>
+
+      <!-- Нижні ліві топографічні хвилі (малюються через CSS) + маленька мітка -->
+      <div class="bottom-decor bottom-decor--left">
+        <span class="crosshair crosshair--bottom-left"></span>
+      </div>
+
+      <!-- Нижні праві топографічні хвилі (малюються через CSS, менш помітні) -->
+      <div class="bottom-decor bottom-decor--right"></div>
+    </div>
+
+    <!-- Основний центрований контейнер контенту -->
+    <div class="page">
+      <!-- Картинка видри на фоні -->
+      <div class="bg-otter" aria-hidden="true">
+        <img
+          src="assets/otter.png"
+          data-fallbacks=".vscode/assets/otter.png,otter.png"
+          alt=""
+          class="smart-img"
+        />
+      </div>
+
+      <!-- Шапка сайта -->
+      <header class="header">
+        <div class="header__left">
+          <a href="#" class="logo">SCASTU</a>
+          <span class="divider" aria-hidden="true">|</span>
+          <nav class="nav" aria-label="Основна навігація">
+            <a href="#model" class="nav__link" data-i18n="nav_model">Модель</a>
+            <a href="#specs" class="nav__link" data-i18n="nav_specs">Особливості</a>
+            <a href="#about" class="nav__link" data-i18n="nav_about">Про проект</a>
+          </nav>
+        </div>
+
+        <div class="header__right">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Перемкнути тему"
+            title="Змінити тему"
+          >
+            <span class="theme-toggle__thumb">
+              <!-- Місяць (темна тема) -->
+              <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+              </svg>
+              <!-- Сонечко (світла тема) -->
+              <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </span>
+          </button>
+
+          <span class="divider" aria-hidden="true">|</span>
+
+          <div class="lang-switch" aria-label="Мова">
+            <button type="button" class="lang-btn is-active" data-lang="uk">UA</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Головний контент -->
+      <main class="main" id="model">
+        <section class="hero">
+          <div class="hero__content">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <h1 class="hero__title">
+              SCASTU<br />
+              250 VX
+            </h1>
+            <p class="hero__subtitle" data-i18n="hero_subtitle">
+              Створений<br />
+              для більшого.
+            </p>
+            <a href="#about" class="cta-btn">
+              <span data-i18n="cta_more">Дізнатися більше</span>
+              <span class="cta-btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="hero__media">
+            <img
+              src="assets/bike.png"
+              data-fallbacks=".vscode/assets/bike.png,bike.png"
+              alt="Мотоцикл SCASTU 250 VX"
+              class="hero__bike smart-img"
+            />
+          </div>
+        </section>
+
+        <!-- Характеристики -->
+        <section class="specs" id="specs" aria-label="Основні характеристики">
+          <div class="spec-item">
+            <div class="spec-item__icon" aria-hidden="true"><span>⚙</span></div>
+            <div class="spec-item__text">
+              <div class="spec-item__value" data-i18n="spec1_val">250 см³</div>
+              <div class="spec-item__label" data-i18n="spec1_lbl">Одноциліндровий<br />двигун</div>
+            </div>
+          </div>
+
+          <span class="spec-divider" aria-hidden="true">|</span>
+
+          <div class="spec-item">
+            <div class="spec-item__icon" aria-hidden="true"><span>〰</span></div>
+            <div class="spec-item__text">
+              <div class="spec-item__value" data-i18n="spec2_val">250 мм</div>
+              <div class="spec-item__label" data-i18n="spec2_lbl">Хід підвіски</div>
+            </div>
+          </div>
+
+          <span class="spec-divider" aria-hidden="true">|</span>
+
+          <div class="spec-item">
+            <div class="spec-item__icon spec-item__icon--seat" aria-hidden="true"><span>↕</span></div>
+            <div class="spec-item__text">
+              <div class="spec-item__value" data-i18n="spec3_val">750 мм</div>
+              <div class="spec-item__label" data-i18n="spec3_lbl">Висота сидіння</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Опис проекту -->
+        <section class="about" id="about">
+          <h2 class="about__title" data-i18n="about_title">
+            SCASTU —<br />
+            більше, ніж мотоцикл.
+          </h2>
+          <p class="about__desc" data-i18n="about_desc">
+            Новий ендуро для тих, хто шукає свободу,<br />
+            виклик і дорогу вперед.
+          </p>
+        </section>
+      </main>
+
+      <!-- Футер -->
+      <footer class="footer">
+        <div class="footer__copy">SCASTU © 2026</div>
+
+        <div class="footer__socials" aria-label="Соціальні мережі та контакти">
+          <a href="#" class="social-link" aria-label="Telegram" title="Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.8 3.2L2.4 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.5-7.2c.5-.3 1-.1.6.2l-9.3 8.4-.3 5c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.3-1.2z"/>
+            </svg>
+          </a>
+
+          <span class="divider" aria-hidden="true">|</span>
+
+          <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+            </svg>
+          </a>
+
+          <a href="#" class="social-link" aria-label="Пошта" title="Пошта">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.smart-img').forEach((img) => {
+      const fallbacks = (img.dataset.fallbacks || '').split(',').filter(Boolean);
+      let idx = 0;
+
+      img.addEventListener('error', () => {
+        if (idx < fallbacks.length) {
+          img.src = fallbacks[idx++];
+        }
+      });
+    });
+
+    const translations = {
+      uk: {
+        title: 'SCASTU 250 VX — Створений для більшого',
+        rail_text: 'РОЗРОБЛЕНИЙ ДЛЯ ЕНДУРО',
+        nav_model: 'Модель',
+        nav_specs: 'Особливості',
+        nav_about: 'Про проект',
+        hero_subtitle: 'Створений<br />для більшого.',
+        cta_more: 'Дізнатися більше',
+        spec1_val: '250 см³',
+        spec1_lbl: 'Одноциліндровий<br />двигун',
+        spec2_val: '250 мм',
+        spec2_lbl: 'Хід підвіски',
+        spec3_val: '750 мм',
+        spec3_lbl: 'Висота сидіння',
+        about_title: 'SCASTU —<br />більше, ніж мотоцикл.',
+        about_desc: 'Новий ендуро для тих, хто шукає свободу,<br />виклик і дорогу вперед.'
+      },
+      en: {
+        title: 'SCASTU 250 VX — Built for more',
+        rail_text: 'DESIGNED FOR ENDURO',
+        nav_model: 'Model',
+        nav_specs: 'Features',
+        nav_about: 'About',
+        hero_subtitle: 'Built<br />for more.',
+        cta_more: 'Learn more',
+        spec1_val: '250 cc',
+        spec1_lbl: 'Single-cylinder<br />engine',
+        spec2_val: '250 mm',
+        spec2_lbl: 'Suspension travel',
+        spec3_val: '750 mm',
+        spec3_lbl: 'Seat height',
+        about_title: 'SCASTU —<br />more than a motorcycle.',
+        about_desc: 'A new enduro for those who seek freedom,<br />challenge, and the road ahead.'
+      }
+    };
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const langButtons = document.querySelectorAll('.lang-btn');
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = htmlEl.dataset.theme === 'dark' ? 'light' : 'dark';
+        htmlEl.dataset.theme = nextTheme;
+      });
+    }
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.uk;
+      htmlEl.lang = lang;
+      document.title = dict.title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      langButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.lang === lang);
+      });
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.dataset.lang);
+      });
+    });
+  </script>
+</body>
+</html>
