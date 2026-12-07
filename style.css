@@ -1,4 +1,4 @@
-/* Цветовые переменные для тёмной и светлой тем */
+
 :root,
 [data-theme="dark"] {
   --bg-page: #07060b;
@@ -64,7 +64,7 @@ body {
   min-height: 100vh;
 }
 
-/* Боковые и нижние декоративные элементы из style-v2 */
+
 .decor-layer {
   position: absolute;
   inset: 0;
@@ -241,7 +241,6 @@ body {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='white' stroke-width='1.35' stroke-linecap='round' opacity='.95'%3E%3Cpath d='M655 8 C567 52 565 103 503 137 C439 172 421 215 461 252 C500 287 562 312 525 390'/%3E%3Cpath d='M655 32 C582 72 583 119 519 153 C454 188 442 228 481 265 C518 300 575 325 548 392'/%3E%3Cpath d='M655 56 C597 91 599 135 535 170 C472 204 461 241 500 278 C537 313 588 338 570 394'/%3E%3Cpath d='M655 80 C612 111 615 151 551 187 C490 221 482 253 520 291 C553 323 601 349 591 396'/%3E%3Cpath d='M655 104 C628 131 631 168 567 204 C510 238 503 266 540 304 C573 335 615 360 611 398'/%3E%3Cpath d='M655 128 C644 151 647 185 584 221 C530 252 524 281 560 317 C590 347 628 370 631 400'/%3E%3Cpath d='M655 152 C660 173 661 202 600 238 C550 267 545 295 580 330 C608 358 642 378 651 402'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Главный flex-контейнер страницы */
 .page {
   position: relative;
   z-index: 1;
@@ -255,7 +254,7 @@ body {
   gap: 32px;
 }
 
-/* Выдра на фоне */
+
 .bg-otter {
   position: absolute;
   top: 85px;
@@ -281,7 +280,7 @@ body {
   z-index: 1;
 }
 
-/* Шапка на Flexbox */
+
 .header {
   display: flex;
   align-items: center;
@@ -324,7 +323,6 @@ body {
   color: var(--text-main);
 }
 
-/* Переключатель темы с луной и солнцем */
 .theme-toggle {
   position: relative;
   width: 50px;
@@ -374,7 +372,7 @@ body {
   display: none;
 }
 
-/* Переключатель языка UA / EN */
+
 .lang-switch {
   gap: 6px;
 }
@@ -397,14 +395,14 @@ body {
   background: var(--pill-bg);
 }
 
-/* Основной контент */
+
 .main {
   display: flex;
   flex-direction: column;
   gap: 54px;
 }
 
-/* Hero-секция на Flexbox */
+
 .hero {
   display: flex;
   align-items: center;
@@ -461,7 +459,7 @@ body {
   border-color: var(--accent);
 }
 
-/* Мотоцикл: масштаб x1.2, чуть вправо и вниз без обрезки */
+
 .hero__media {
   flex: 1 1 560px;
   display: flex;
@@ -490,7 +488,7 @@ body {
   filter: drop-shadow(0 16px 32px rgba(168, 85, 247, 0.28));
 }
 
-/* Блок характеристик на Flexbox */
+
 .specs {
   display: flex;
   align-items: center;
@@ -545,7 +543,7 @@ body {
   user-select: none;
 }
 
-/* Нижний текстовый блок */
+
 .about {
   max-width: 520px;
   display: flex;
@@ -594,7 +592,7 @@ body {
   color: var(--accent);
 }
 
-/* Адаптивность */
+
 @media (max-width: 1280px) {
   .side-rail {
     left: 18px;
