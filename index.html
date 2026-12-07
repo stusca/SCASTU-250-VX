@@ -8,9 +8,7 @@
 </head>
 <body>
   <div class="viewport-wrap">
-    <!-- Фонові лінії, детальні хвилі та приціли на весь екран -->
     <div class="decor-layer" aria-hidden="true">
-      <!-- Ліва вертикальна направляюча з акуратною зірочкою -->
       <aside class="side-rail">
         <span class="side-rail__line side-rail__line--purple"></span>
         <span class="side-rail__star">✦</span>
@@ -19,24 +17,19 @@
         <span class="side-rail__line side-rail__line--bottom"></span>
       </aside>
 
-      <!-- Права лінія (не доходить до прицілу) + акуратний приціл -->
       <div class="right-rail">
         <span class="right-rail__line"></span>
         <span class="crosshair crosshair--right"></span>
       </div>
 
-      <!-- Нижні ліві топографічні хвилі (малюються через CSS) + маленька мітка -->
       <div class="bottom-decor bottom-decor--left">
         <span class="crosshair crosshair--bottom-left"></span>
       </div>
 
-      <!-- Нижні праві топографічні хвилі (малюються через CSS, менш помітні) -->
       <div class="bottom-decor bottom-decor--right"></div>
     </div>
 
-    <!-- Основний центрований контейнер контенту -->
     <div class="page">
-      <!-- Картинка видри на фоні -->
       <div class="bg-otter" aria-hidden="true">
         <img
           src="assets/otter.png"
@@ -46,7 +39,6 @@
         />
       </div>
 
-      <!-- Шапка сайта -->
       <header class="header">
         <div class="header__left">
           <a href="#" class="logo">SCASTU</a>
@@ -67,11 +59,10 @@
             title="Змінити тему"
           >
             <span class="theme-toggle__thumb">
-              <!-- Місяць (темна тема) -->
               <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
               </svg>
-              <!-- Сонечко (світла тема) -->
+              
               <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4"/>
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -87,8 +78,6 @@
           </div>
         </div>
       </header>
-
-      <!-- Головний контент -->
       <main class="main" id="model">
         <section class="hero">
           <div class="hero__content">
@@ -116,8 +105,6 @@
             />
           </div>
         </section>
-
-        <!-- Характеристики -->
         <section class="specs" id="specs" aria-label="Основні характеристики">
           <div class="spec-item">
             <div class="spec-item__icon" aria-hidden="true"><span>⚙</span></div>
@@ -148,7 +135,6 @@
           </div>
         </section>
 
-        <!-- Опис проекту -->
         <section class="about" id="about">
           <h2 class="about__title" data-i18n="about_title">
             SCASTU —<br />
@@ -161,7 +147,6 @@
         </section>
       </main>
 
-      <!-- Футер -->
       <footer class="footer">
         <div class="footer__copy">SCASTU © 2026</div>
 
