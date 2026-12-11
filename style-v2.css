@@ -1,36 +1,71 @@
+/* === Акцентні палітри (за замовчуванням фіолетова) === */
+:root,
+[data-accent="purple"] {
+  --accent: #a855f7;
+  --accent-light: #7e22ce;
+  --accent-rgb: 168, 85, 247;
+  --accent-deep-rgb: 124, 58, 237;
+  --accent-light-rgb: 126, 34, 206;
+}
 
+[data-accent="blue"] {
+  --accent: #3b82f6;
+  --accent-light: #1d4ed8;
+  --accent-rgb: 59, 130, 246;
+  --accent-deep-rgb: 37, 99, 235;
+  --accent-light-rgb: 29, 78, 216;
+}
+
+[data-accent="sky"] {
+  --accent: #38bdf8;
+  --accent-light: #0284c7;
+  --accent-rgb: 56, 189, 248;
+  --accent-deep-rgb: 14, 165, 233;
+  --accent-light-rgb: 2, 132, 199;
+}
+
+[data-accent="turquoise"] {
+  --accent: #2dd4bf;
+  --accent-light: #0f766e;
+  --accent-rgb: 45, 212, 191;
+  --accent-deep-rgb: 20, 184, 166;
+  --accent-light-rgb: 15, 118, 110;
+}
+
+/* === Кольорові змінні для темної та світлої тем === */
 :root,
 [data-theme="dark"] {
   --bg-page: #07060b;
-  --bg-glow: radial-gradient(circle at 75% 22%, rgba(124, 58, 237, 0.28), transparent 55%),
-             radial-gradient(circle at 80% 85%, rgba(109, 40, 217, 0.22), transparent 50%);
+  --bg-glow: radial-gradient(circle at 75% 22%, rgba(var(--accent-deep-rgb), 0.28), transparent 55%),
+             radial-gradient(circle at 80% 85%, rgba(var(--accent-rgb), 0.20), transparent 50%);
   --text-main: #f5f3ff;
   --text-muted: #9ca3af;
-  --accent: #a855f7;
-  --accent-soft: rgba(168, 85, 247, 0.16);
+  --accent-soft: rgba(var(--accent-rgb), 0.16);
   --border-subtle: rgba(255, 255, 255, 0.14);
   --rail-line: rgba(245, 243, 255, 0.28);
   --rail-text: rgba(245, 243, 255, 0.65);
-  --wave-color: rgba(168, 85, 247, 0.12);
+  --wave-color: rgba(var(--accent-rgb), 0.12);
   --wave-opacity: 0.24;
   --pill-bg: rgba(255, 255, 255, 0.06);
+  --surface-popover: #111019;
   --img-blend: screen;
 }
 
 [data-theme="light"] {
-  --bg-page: #f5f3ff;
-  --bg-glow: radial-gradient(circle at 78% 20%, rgba(168, 85, 247, 0.16), transparent 55%),
-             radial-gradient(circle at 82% 88%, rgba(139, 92, 246, 0.12), transparent 50%);
+  --accent: var(--accent-light);
+  --bg-page: #f8fafc;
+  --bg-glow: radial-gradient(circle at 78% 20%, rgba(var(--accent-rgb), 0.16), transparent 55%),
+             radial-gradient(circle at 82% 88%, rgba(var(--accent-deep-rgb), 0.12), transparent 50%);
   --text-main: #111827;
   --text-muted: #4b5563;
-  --accent: #7e22ce;
-  --accent-soft: rgba(126, 34, 206, 0.1);
+  --accent-soft: rgba(var(--accent-light-rgb), 0.11);
   --border-subtle: rgba(17, 24, 39, 0.14);
   --rail-line: rgba(17, 24, 39, 0.26);
   --rail-text: rgba(17, 24, 39, 0.65);
-  --wave-color: rgba(126, 34, 206, 0.10);
+  --wave-color: rgba(var(--accent-light-rgb), 0.10);
   --wave-opacity: 0.18;
-  --pill-bg: rgba(255, 255, 255, 0.88);
+  --pill-bg: rgba(17, 24, 39, 0.06);
+  --surface-popover: #ffffff;
   --img-blend: multiply;
 }
 
@@ -58,13 +93,15 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Зовнішня обгортка на всю ширину в'юпорта */
 .viewport-wrap {
   position: relative;
-  overflow-x: clip;
+  width: 100%;
   min-height: 100vh;
+  overflow: hidden;
 }
 
-
+/* Фонові графічні елементи на весь екран */
 .decor-layer {
   position: absolute;
   inset: 0;
@@ -72,6 +109,7 @@ body {
   z-index: 0;
 }
 
+/* Ліва вертикальна направляюча: DESIGNED FOR ENDURO */
 .side-rail {
   position: absolute;
   left: clamp(28px, 3.2vw, 56px);
@@ -92,8 +130,8 @@ body {
   height: 112px;
   background: linear-gradient(
     to bottom,
-    rgba(168, 85, 247, 0.08),
-    rgba(168, 85, 247, 0.72)
+    rgba(var(--accent-rgb), 0.08),
+    rgba(var(--accent-rgb), 0.72)
   );
 }
 
@@ -101,7 +139,7 @@ body {
   color: var(--accent);
   font-size: 0.58rem;
   line-height: 1;
-  text-shadow: 0 0 9px rgba(168, 85, 247, 0.65);
+  text-shadow: 0 0 9px rgba(var(--accent-rgb), 0.65);
 }
 
 .side-rail__line--mid {
@@ -126,6 +164,7 @@ body {
   opacity: 0.65;
 }
 
+/* Права сторона */
 .right-rail {
   position: absolute;
   right: clamp(22px, 3.2vw, 56px);
@@ -144,11 +183,12 @@ body {
   background: linear-gradient(
     to bottom,
     var(--rail-line),
-    rgba(168, 85, 247, 0.12),
+    rgba(var(--accent-rgb), 0.14),
     transparent
   );
 }
 
+/* Лаконічні координатні хрестики */
 .crosshair {
   position: relative;
   display: block;
@@ -177,24 +217,7 @@ body {
   height: 22px;
 }
 
-.crosshair--bottom-left {
-  position: absolute;
-  left: clamp(32px, 3.2vw, 56px);
-  bottom: 76px;
-  width: 26px;
-  height: 26px;
-  color: var(--accent);
-  opacity: 0.55;
-}
-
-.crosshair--bottom-left::before {
-  width: 26px;
-}
-
-.crosshair--bottom-left::after {
-  height: 26px;
-}
-
+/* Нижні топографічні хвилі */
 .bottom-decor {
   position: absolute;
   bottom: 0;
@@ -204,6 +227,10 @@ body {
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+}
+
+.bottom-decor .bottom-waves {
+  display: none;
 }
 
 .bottom-decor::before {
@@ -241,24 +268,43 @@ body {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Cg fill='none' stroke='white' stroke-width='1.35' stroke-linecap='round' opacity='.95'%3E%3Cpath d='M655 8 C567 52 565 103 503 137 C439 172 421 215 461 252 C500 287 562 312 525 390'/%3E%3Cpath d='M655 32 C582 72 583 119 519 153 C454 188 442 228 481 265 C518 300 575 325 548 392'/%3E%3Cpath d='M655 56 C597 91 599 135 535 170 C472 204 461 241 500 278 C537 313 588 338 570 394'/%3E%3Cpath d='M655 80 C612 111 615 151 551 187 C490 221 482 253 520 291 C553 323 601 349 591 396'/%3E%3Cpath d='M655 104 C628 131 631 168 567 204 C510 238 503 266 540 304 C573 335 615 360 611 398'/%3E%3Cpath d='M655 128 C644 151 647 185 584 221 C530 252 524 281 560 317 C590 347 628 370 631 400'/%3E%3Cpath d='M655 152 C660 173 661 202 600 238 C550 267 545 295 580 330 C608 358 642 378 651 402'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+.crosshair--bottom-left {
+  position: absolute;
+  left: clamp(32px, 3.2vw, 56px);
+  bottom: 76px;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  opacity: 0.55;
+}
+
+.crosshair--bottom-left::before {
+  width: 26px;
+}
+
+.crosshair--bottom-left::after {
+  height: 26px;
+}
+
+/* Центрований flex-контейнер контенту */
 .page {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 40px 24px;
+  padding: 24px 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
 }
 
-
+/* Видра на фоні */
 .bg-otter {
   position: absolute;
   top: 85px;
-  right: 55px;
+  right: 35px;
   width: min(900px, 86vw);
   opacity: 0.42;
   pointer-events: none;
@@ -280,12 +326,16 @@ body {
   z-index: 1;
 }
 
+.header {
+  z-index: 20;
+}
 
+/* Шапка на Flexbox */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -295,7 +345,7 @@ body {
 .lang-switch {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .logo {
@@ -319,10 +369,105 @@ body {
   transition: color 0.2s ease;
 }
 
-.nav__link:hover {
+.nav__link:hover,
+.nav__link.is-current {
   color: var(--text-main);
 }
 
+/* === Кнопка вибору акцентного кольору === */
+.color-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.color-picker__btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--pill-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.color-picker__btn:hover {
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+
+.color-picker__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.color-picker__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-popover);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 50;
+}
+
+.color-picker__menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.16);
+}
+
+.color-swatch.is-active {
+  border-color: var(--text-main);
+  transform: scale(1.12);
+}
+
+.color-swatch[data-color="purple"] {
+  background: #a855f7;
+}
+
+.color-swatch[data-color="blue"] {
+  background: #3b82f6;
+}
+
+.color-swatch[data-color="sky"] {
+  background: #38bdf8;
+}
+
+.color-swatch[data-color="turquoise"] {
+  background: #2dd4bf;
+}
+
+/* Перемикач теми з місяцем та сонечком */
 .theme-toggle {
   position: relative;
   width: 50px;
@@ -334,12 +479,7 @@ body {
   display: flex;
   align-items: center;
   padding: 3px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-[data-theme="light"] .theme-toggle {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(17, 24, 39, 0.12);
+  transition: background-color 0.25s ease;
 }
 
 .theme-toggle__thumb {
@@ -352,11 +492,6 @@ body {
   align-items: center;
   justify-content: center;
   transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-[data-theme="light"] .theme-toggle__thumb {
-  background: #9333ea;
-  transform: translateX(24px);
 }
 
 .icon-moon,
@@ -372,7 +507,11 @@ body {
   display: none;
 }
 
+[data-theme="light"] .theme-toggle__thumb {
+  transform: translateX(24px);
+}
 
+/* Перемикач мови UA / EN */
 .lang-switch {
   gap: 6px;
 }
@@ -395,14 +534,14 @@ body {
   background: var(--pill-bg);
 }
 
-
+/* Основний контент */
 .main {
   display: flex;
   flex-direction: column;
-  gap: 54px;
+  gap: 36px;
 }
 
-
+/* Hero-секція на Flexbox */
 .hero {
   display: flex;
   align-items: center;
@@ -420,7 +559,7 @@ body {
 
 .sparkle {
   color: var(--accent);
-  font-size: 1.5rem;
+  font-size: 0.85rem;
   line-height: 1;
 }
 
@@ -451,7 +590,7 @@ body {
   color: var(--text-main);
   text-decoration: none;
   font-size: 0.9rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .cta-btn:hover {
@@ -459,36 +598,35 @@ body {
   border-color: var(--accent);
 }
 
-
+/* Мотоцикл: без обрізання при наближенні */
 .hero__media {
-  flex: 1 1 560px;
+  flex: 1 1 580px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
-  margin-top: 84px;
-  padding-right: 28px;
+  margin-top: 64px;
+  margin-left: -18px;
   overflow: visible;
 }
 
 .hero__bike {
   width: 100%;
-  max-width: 630px;
+  max-width: 690px;
   height: auto;
   object-fit: contain;
   display: block;
   cursor: pointer;
   mix-blend-mode: var(--img-blend);
-  transform: scale(1.2) translate(46px, 24px);
-  transform-origin: right center;
+  transform: scale(1);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .hero__bike:hover {
-  transform: scale(1.24) translate(46px, 24px);
-  filter: drop-shadow(0 16px 32px rgba(168, 85, 247, 0.28));
+  transform: scale(1.08);
+  filter: drop-shadow(0 16px 32px rgba(var(--accent-rgb), 0.32));
 }
 
-
+/* Блок характеристик на Flexbox */
 .specs {
   display: flex;
   align-items: center;
@@ -518,15 +656,6 @@ body {
   flex-shrink: 0;
 }
 
-.spec-item__icon span {
-  display: inline-block;
-  line-height: 1;
-}
-
-.spec-item__icon--seat span {
-  transform: translateY(-2px);
-}
-
 .spec-item__value {
   font-size: 1.2rem;
   font-weight: 700;
@@ -543,7 +672,7 @@ body {
   user-select: none;
 }
 
-
+/* Нижній текстовий блок */
 .about {
   max-width: 520px;
   display: flex;
@@ -592,7 +721,7 @@ body {
   color: var(--accent);
 }
 
-
+/* === Адаптивність === */
 @media (max-width: 1280px) {
   .side-rail {
     left: 18px;
@@ -633,15 +762,21 @@ body {
     align-items: flex-start;
   }
 
-  .hero__media {
+  .hero__content {
+    flex: 1 1 auto;
     width: 100%;
-    margin-top: 28px;
-    padding-right: 0;
+  }
+
+  .hero__media {
+    flex: 1 1 auto;
+    width: 100%;
+    margin-top: 20px;
+    margin-left: 0;
     justify-content: center;
   }
 
-  .hero__bike {
-    transform-origin: center center;
+  .hero__bike:hover {
+    transform: scale(1.03);
   }
 
   .bg-otter {
@@ -655,14 +790,70 @@ body {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .page {
-    padding: 20px 18px;
-    gap: 28px;
+    padding: 16px 16px 24px;
+    gap: 24px;
+  }
+
+  /* Мобільна шапка: меню переноситься нижче, щоб навігація була доступна з телефону */
+  .header {
+    gap: 12px;
+  }
+
+  .header__left {
+    display: contents;
+  }
+
+  .header__left > .divider {
+    display: none;
+  }
+
+  .logo {
+    order: 1;
+    font-size: 1.1rem;
+  }
+
+  .header__right {
+    order: 2;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .header__right .divider {
+    display: none;
   }
 
   .nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: var(--pill-bg);
+    gap: 8px;
+  }
+
+  .nav__link {
+    font-size: 0.86rem;
+    padding: 4px 6px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 11vw, 3rem);
+  }
+
+  .hero__subtitle {
+    font-size: 1.02rem;
+  }
+
+  .specs {
+    gap: 16px;
+  }
+
+  .spec-item {
+    flex: 1 1 100%;
   }
 
   .bottom-decor {
