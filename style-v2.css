@@ -910,4 +910,14 @@ body {
   .bottom-decor--left {
     width: 72vw;
   }
+
+  @media (max-width: 640px) {
+  body {
+    padding-bottom: 110px;
+  }
+
+  .page {
+    padding: 16px 16px 36px;
+    gap: 24px;
+  }
 }
