@@ -32,8 +32,7 @@
     <div class="page">
       <div class="bg-otter" aria-hidden="true">
         <img
-          src="assets/otter.png"
-          data-fallbacks=".vscode/assets/otter.png,otter.png"
+          src="assets/purpleotter.png"
           alt=""
           class="smart-img"
         />
@@ -51,7 +50,6 @@
         </div>
 
         <div class="header__right">
-          <!-- Вибір акцентного кольору -->
           <div class="color-picker">
             <button
               type="button"
@@ -64,6 +62,7 @@
               <span class="color-picker__dot"></span>
             </button>
             <div class="color-picker__menu" id="colorMenu" role="menu" aria-label="Акцентний колір">
+              <button type="button" class="color-swatch" data-color="pink" aria-label="Рожевий" title="Рожевий"></button>
               <button type="button" class="color-swatch is-active" data-color="purple" aria-label="Фіолетовий" title="Фіолетовий"></button>
               <button type="button" class="color-swatch" data-color="blue" aria-label="Синій" title="Синій"></button>
               <button type="button" class="color-swatch" data-color="sky" aria-label="Голубий" title="Голубий"></button>
@@ -75,7 +74,7 @@
             type="button"
             class="theme-toggle"
             id="themeToggle"
-            aria-label="Перемкнути тему"ы
+            aria-label="Перемкнути тему"
             title="Змінити тему"
           >
             <span class="theme-toggle__thumb">
@@ -119,7 +118,6 @@
           <div class="hero__media">
             <img
               src="assets/bike.png"
-              data-fallbacks=".vscode/assets/bike.png,bike.png"
               alt="Мотоцикл SCASTU 250 VX"
               class="hero__bike smart-img"
             />
@@ -197,26 +195,5 @@
   </div>
 
   <script src="app.js"></script>
-  <script>
-  (function () {
-    const root = document.documentElement;
-    const swatches = document.querySelectorAll('.color-swatch');
-    const saved = localStorage.getItem('scastu_accent') || 'purple';
-
-    function applyAccent(color) {
-      root.setAttribute('data-accent', color);
-      localStorage.setItem('scastu_accent', color);
-      swatches.forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.color === color);
-      });
-    }
-
-    applyAccent(saved);
-    swatches.forEach((btn) => {
-      btn.addEventListener('click', () => applyAccent(btn.dataset.color));
-    });
-  })();
-</script>
-
 </body>
 </html>
