@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
 
-  // 1. Сохранённые настройки
   const savedTheme = localStorage.getItem('scastu_theme') || 'dark';
   const savedAccent = localStorage.getItem('scastu_accent') || 'purple';
   const savedLang = localStorage.getItem('scastu_lang') || 'uk';
@@ -9,12 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
   root.dataset.theme = savedTheme;
   root.dataset.accent = savedAccent;
 
-  // 2. Карта изображений под каждый акцентный цвет
   const mediaMap = {
     purple: {
       bike: 'assets/bike.png',
-      otter: 'assets/otter.png',
-      ram: 'assets/bike-cutaway.png'
+      otter: 'assets/purpleotter.png',
+      ram: 'assets/purpleRAM.png'
     },
     blue: {
       bike: 'assets/bikeblue.png',
@@ -30,13 +28,17 @@ document.addEventListener('DOMContentLoaded', () => {
       bike: 'assets/biketurquoise.png',
       otter: 'assets/turquoiseotter.png',
       ram: 'assets/turquoiseRAM.png'
+    },
+    pink: {
+      bike: 'assets/bikePink.png',
+      otter: 'assets/PinkOtter.png',
+      ram: 'assets/pinkRAM.png'
     }
   };
 
-  function setImageWithFallback(img, primarySrc, extraFallbacks = []) {
+  function setImageWithFallback(img, primarySrc, extraFallbacks = [], animate = false) {
     if (!img || !primarySrc) return;
 
-    // Генерируем запасные варианты на случай другого расширения или пути
     const dotIdx = primarySrc.lastIndexOf('.');
     const baseNoExt = dotIdx > -1 ? primarySrc.slice(0, dotIdx) : primarySrc;
     const fileNameOnly = primarySrc.split('/').pop();
@@ -50,32 +52,42 @@ document.addEventListener('DOMContentLoaded', () => {
       ...extraFallbacks
     ].filter((v, i, arr) => v && arr.indexOf(v) === i);
 
-    let attempt = 0;
-    img.onerror = () => {
-      attempt += 1;
-      if (attempt < candidates.length) {
-        img.src = candidates[attempt];
-      } else {
-        img.onerror = null;
-      }
+    const applySrc = () => {
+      let attempt = 0;
+      img.onerror = () => {
+        attempt += 1;
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt];
+        } else {
+          img.onerror = null;
+        }
+      };
+      img.src = candidates[0];
     };
 
-    img.src = candidates[0];
+    if (animate) {
+      img.classList.add('media-switching');
+      setTimeout(() => {
+        applySrc();
+        img.classList.remove('media-switching');
+      }, 120);
+    } else {
+      applySrc();
+    }
   }
 
-  function updateAccentMedia(accent) {
+  function updateAccentMedia(accent, animate = false) {
     const set = mediaMap[accent] || mediaMap.purple;
 
     const bikeImg = document.querySelector('.hero__bike');
     const otterImg = document.querySelector('.bg-otter img');
     const ramImg = document.querySelector('.blueprint-visual img');
 
-    setImageWithFallback(bikeImg, set.bike, [mediaMap.purple.bike]);
-    setImageWithFallback(otterImg, set.otter, [mediaMap.purple.otter]);
-    setImageWithFallback(ramImg, set.ram, [mediaMap.purple.ram, mediaMap.purple.bike]);
+    setImageWithFallback(bikeImg, set.bike, [mediaMap.purple.bike], animate);
+    setImageWithFallback(otterImg, set.otter, [mediaMap.purple.otter], false);
+    setImageWithFallback(ramImg, set.ram, [mediaMap.purple.ram, mediaMap.purple.bike], animate);
   }
 
-  // 3. Переключатель темы (dark / light)
   const themeToggle = document.getElementById('themeToggle');
   themeToggle?.addEventListener('click', () => {
     const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -83,21 +95,21 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('scastu_theme', nextTheme);
   });
 
-  // 4. Переключатель акцентного цвета
   const colorBtn = document.getElementById('colorPickerBtn');
   const colorMenu = document.getElementById('colorMenu');
   const swatches = document.querySelectorAll('.color-swatch');
 
-  function setAccent(accent) {
-    root.dataset.accent = accent;
-    localStorage.setItem('scastu_accent', accent);
+  function setAccent(accent, animate = false) {
+    const validAccent = mediaMap[accent] ? accent : 'purple';
+    root.dataset.accent = validAccent;
+    localStorage.setItem('scastu_accent', validAccent);
     swatches.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.color === accent);
+      btn.classList.toggle('is-active', btn.dataset.color === validAccent);
     });
-    updateAccentMedia(accent);
+    updateAccentMedia(validAccent, animate);
   }
 
-  setAccent(savedAccent);
+  setAccent(savedAccent, false);
 
   colorBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -107,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   swatches.forEach((btn) => {
     btn.addEventListener('click', () => {
-      setAccent(btn.dataset.color);
+      setAccent(btn.dataset.color, true);
       colorMenu?.classList.remove('is-open');
       colorBtn?.setAttribute('aria-expanded', 'false');
     });
@@ -120,7 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Переключение языка (UA / EN)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && colorMenu?.classList.contains('is-open')) {
+      colorMenu.classList.remove('is-open');
+      colorBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   const translations = {
     uk: {
       rail_text: 'DESIGNED FOR ENDURO',
@@ -210,11 +228,11 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('scastu_lang', lang);
 
     const pageTitle = lang === 'en' ? document.body.dataset.titleEn : document.body.dataset.titleUk;
-    if (pageTitle) {
-      document.title = pageTitle + ' — SCASTU';
-    } else {
-      document.title = lang === 'en' ? 'SCASTU 250 VX — Built for more' : 'SCASTU 250 VX — Створений для більшого';
-    }
+    document.title = pageTitle
+      ? `${pageTitle} — SCASTU`
+      : lang === 'en'
+        ? 'SCASTU 250 VX — Built for more'
+        : 'SCASTU 250 VX — Створений для більшого';
 
     const bodyMap = {
       kicker: lang === 'en' ? document.body.dataset.kickerEn : document.body.dataset.kickerUk,
