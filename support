@@ -49,6 +49,7 @@
               <span class="color-picker__dot"></span>
             </button>
             <div class="color-picker__menu" id="colorMenu" role="menu" aria-label="Акцентний колір">
+              <button type="button" class="color-swatch" data-color="pink" aria-label="Рожевий" title="Рожевий"></button>
               <button type="button" class="color-swatch is-active" data-color="purple" aria-label="Фіолетовий" title="Фіолетовий"></button>
               <button type="button" class="color-swatch" data-color="blue" aria-label="Синій" title="Синій"></button>
               <button type="button" class="color-swatch" data-color="sky" aria-label="Голубий" title="Голубий"></button>
@@ -56,7 +57,7 @@
             </div>
           </div>
 
-          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Змінити тему">
             <span class="theme-toggle__thumb">
               <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
               <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -119,7 +120,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 4.2 18.5 19c-.2 1-1 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.3-8.4c.4-.3-.1-.5-.6-.2L5.8 12.5l-5-1.6c-1.1-.3-1.1-1.1.2-1.6l19.4-7.5c.9-.3 1.6.3 1.2 2.4Z"/></svg>
           </a>
           <span class="divider" aria-hidden="true">|</span>
-          <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+          <a href="https://www.youtube.com/@stu-sca" class="social-link" aria-label="YouTube" title="YouTube">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
           </a>
           <a href="mailto:scastu@gmail.com" class="social-link" aria-label="MAIL" title="MAIL">
